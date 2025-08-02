@@ -1,0 +1,64 @@
+<head>
+    <title>Delhi High Court Case Lookup</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container my-4">
+        <h1 class="mb-4">Delhi High Court Case Lookup</h1>
+
+        <form method="post" class="mb-4">
+            <div class="mb-3">
+                <label for="court" class="form-label">Court:</label>
+                <select name="court" id="court" class="form-select">
+                    <option>Delhi High Court</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="case_type" class="form-label">Case Type:</label>
+                <select name="case_type" id="case_type" class="form-select">
+                    <option>W.P.(CRL)</option>
+                    <option>CRL.M.C.</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="case_number" class="form-label">Case Number:</label>
+                <input type="text" name="case_number" id="case_number" class="form-control" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="case_year" class="form-label">Case Filing Year:</label>
+                <input type="text" name="case_year" id="case_year" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        {% if message %}
+        <div class="alert alert-danger">{{ message }}</div>
+        {% endif %}
+
+        {% if result %}
+        <h3>Case Metadata</h3>
+        <ul class="list-group mb-4">
+            <li class="list-group-item"><strong>Parties:</strong> {{ result["parties"] }}</li>
+            <li class="list-group-item"><strong>Filing Date:</strong> {{ result["filing"] }}</li>
+            <li class="list-group-item"><strong>Next Hearing Date:</strong> {{ result["hearing"] }}</li>
+            <li class="list-group-item"><strong>Order PDF:</strong> <a href="{{ result["pdf_link"] }}" target="_blank">Download</a></li>
+        </ul>
+        {% endif %}
+
+        <h4>Last 5 Searches</h4>
+        <ul class="list-group">
+            {% for q in log %}
+            <li class="list-group-item">{{ q[0] }} {{ q[1] }} {{ q[2] }}/{{ q[3] }} ({{ q[4] }})</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Optional Bootstrap JS bundle for interactivity -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
